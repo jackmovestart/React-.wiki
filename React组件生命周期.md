@@ -29,59 +29,59 @@ That's OK，React帮你实现了事件委托。我之前因为不了解React合�
 组件的生命周期（以父子组件为例）
 为了搞清楚组件生命周期，构造一个父组件包含子组件并且重写各生命周期函数的场景：
 
-`class Child extends React.Component {`
-  `constructor() {`
-    `super()`
-    `console.log('Child was created!')`
-  `}`
-  `componentWillMount(){`
-    `console.log('Child componentWillMount!')`
-  `}`
-  `componentDidMount(){`
-    `console.log('Child componentDidMount!')`
-  `}`
-  `componentWillReceiveProps(nextProps){`
-    `console.log('Child componentWillReceiveProps:'+nextProps.data )`
-  `}`
-  `shouldComponentUpdate(nextProps, nextState){`
-    `console.log('Child shouldComponentUpdate:'+ nextProps.data)`
-    `return true`
-  `}`
-  `componentWillUpdate(nextProps, nextState){`
-    `console.log('Child componentWillUpdate:'+ nextProps.data)`
-  `}`
-  `componentDidUpdate(){`
-    `console.log('Child componentDidUpdate')`
-  `}`
-  `render() {`
-    `console.log('render Child!')`
-    `return (      `
-      `<h1>Child recieve props: {this.props.data}</h1>      `
-    `);`
-  `}`
-`}`
+``class Child extends React.Component {``
+  ``constructor() {``
+    ``super()``
+    ``console.log('Child was created!')``
+  ``}``
+  ``componentWillMount(){``
+    ``console.log('Child componentWillMount!')``
+  ``}``
+  ``componentDidMount(){``
+    ``console.log('Child componentDidMount!')``
+  ``}``
+  ``componentWillReceiveProps(nextProps){``
+    ``console.log('Child componentWillReceiveProps:'+nextProps.data )``
+  ``}``
+  ``shouldComponentUpdate(nextProps, nextState){``
+    ``console.log('Child shouldComponentUpdate:'+ nextProps.data)``
+    ``return true``
+  ``}``
+  ``componentWillUpdate(nextProps, nextState){``
+    ``console.log('Child componentWillUpdate:'+ nextProps.data)``
+  ``}``
+  ``componentDidUpdate(){``
+    ``console.log('Child componentDidUpdate')``
+  ``}``
+  ``render() {``
+    ``console.log('render Child!')``
+    ``return (      ``
+      ``<h1>Child recieve props: {this.props.data}</h1>      ``
+    ``);``
+  ``}``
+``}``
 
-`class Father extends React.Component {`
-  `// ... 前面跟子组件一样`
-  `handleChangeState(){`
-    `this.setState({randomData: Math.floor(Math.random()*50)})`
-  `}`
-  `render() {`
-    `console.log('render Father!')`
-    `return (`
-      `<div>`
-        `<Child data={this.state.randomData} />`
-        `<h1>Father State: { this.state.randomData}</h1>      `
-        `<button onClick={this.handleChangeState}>切换状态</button>`
-      `</div>`
-    `);`
-  `}`
-`}`
+``class Father extends React.Component {``
+  ``// ... 前面跟子组件一样``
+  ``handleChangeState(){``
+    ``this.setState({randomData: Math.floor(Math.random()*50)})``
+  ``}``
+  ``render() {``
+    ``console.log('render Father!')``
+    ``return (``
+      ``<div>``
+        ``<Child data={this.state.randomData} />``
+        ``<h1>Father State: { this.state.randomData}</h1>      ``
+        ``<button onClick={this.handleChangeState}>切换状态</button>``
+      ``</div>``
+    ``);``
+  ``}``
+``}``
 
-`React.render(`
-  `<Father />,`
-  `document.getElementById('root')`
-`);`
+``React.render(``
+  ``<Father />,``
+  ``document.getElementById('root')``
+``);``
 结果如下：
 刚开始
 
