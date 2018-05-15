@@ -1,4 +1,4 @@
-
+``
 随着项目开发的深入，不可避免了遇到了一些问题。刚开始出现问题时很懵，不知道该怎么解决，原因就是对React的原理理解的不够透彻，不知道问题出在哪。在解决问题的过程中，也逐渐深入了解了React的一些原理，这篇文章就来分享一下我对React一些原理的理解。
 
 注意 这篇文章并不是教程，只是我对React原理的一些个人理解，欢迎与我一起讨论。文章不对的地方，还请读者费心指出-
@@ -29,59 +29,59 @@ That's OK，React帮你实现了事件委托。我之前因为不了解React合�
 组件的生命周期（以父子组件为例）
 为了搞清楚组件生命周期，构造一个父组件包含子组件并且重写各生命周期函数的场景：
 
-class Child extends React.Component {
-  constructor() {
-    super()
-    console.log('Child was created!')
-  }
-  componentWillMount(){
-    console.log('Child componentWillMount!')
-  }
-  componentDidMount(){
-    console.log('Child componentDidMount!')
-  }
-  componentWillReceiveProps(nextProps){
-    console.log('Child componentWillReceiveProps:'+nextProps.data )
-  }
-  shouldComponentUpdate(nextProps, nextState){
-    console.log('Child shouldComponentUpdate:'+ nextProps.data)
-    return true
-  }
-  componentWillUpdate(nextProps, nextState){
-    console.log('Child componentWillUpdate:'+ nextProps.data)
-  }
-  componentDidUpdate(){
-    console.log('Child componentDidUpdate')
-  }
-  render() {
-    console.log('render Child!')
-    return (      
-      <h1>Child recieve props: {this.props.data}</h1>      
-    );
-  }
-}
+`class Child extends React.Component {`
+  `constructor() {`
+    `super()`
+    `console.log('Child was created!')`
+  `}`
+  `componentWillMount(){`
+    `console.log('Child componentWillMount!')`
+  `}`
+  `componentDidMount(){`
+    `console.log('Child componentDidMount!')`
+  `}`
+  `componentWillReceiveProps(nextProps){`
+    `console.log('Child componentWillReceiveProps:'+nextProps.data )`
+  `}`
+  `shouldComponentUpdate(nextProps, nextState){`
+    `console.log('Child shouldComponentUpdate:'+ nextProps.data)`
+    `return true`
+  `}`
+  `componentWillUpdate(nextProps, nextState){`
+    `console.log('Child componentWillUpdate:'+ nextProps.data)`
+  `}`
+  `componentDidUpdate(){`
+    `console.log('Child componentDidUpdate')`
+  `}`
+  `render() {`
+    `console.log('render Child!')`
+    `return (      `
+      `<h1>Child recieve props: {this.props.data}</h1>      `
+    `);`
+  `}`
+`}`
 
-class Father extends React.Component {
-  // ... 前面跟子组件一样
-  handleChangeState(){
-    this.setState({randomData: Math.floor(Math.random()*50)})
-  }
-  render() {
-    console.log('render Father!')
-    return (
-      <div>
-        <Child data={this.state.randomData} />
-        <h1>Father State: { this.state.randomData}</h1>      
-        <button onClick={this.handleChangeState}>切换状态</button>
-      </div>
-    );
-  }
-}
+`class Father extends React.Component {`
+  `// ... 前面跟子组件一样`
+  `handleChangeState(){`
+    `this.setState({randomData: Math.floor(Math.random()*50)})`
+  `}`
+  `render() {`
+    `console.log('render Father!')`
+    `return (`
+      `<div>`
+        `<Child data={this.state.randomData} />`
+        `<h1>Father State: { this.state.randomData}</h1>      `
+        `<button onClick={this.handleChangeState}>切换状态</button>`
+      `</div>`
+    `);`
+  `}`
+`}`
 
-React.render(
-  <Father />,
-  document.getElementById('root')
-);
+`React.render(`
+  `<Father />,`
+  `document.getElementById('root')`
+`);`
 结果如下：
 刚开始
 
@@ -103,16 +103,16 @@ Alt text
 setState并不奇怪
 有一个能反映问题的场景：
 
-...
-state = {
-    count: 0
-}
-componentDidMount() {
-  this.setState({count: this.state.count + 1})
-  this.setState({count: this.state.count + 1})
-  this.setState({count: this.state.count + 1})
-}
-...
+`...`
+`state = {`
+    `count: 0`
+`}`
+`componentDidMount() {`
+  `this.setState({count: this.state.count + 1})`
+  `this.setState({count: this.state.count + 1})`
+  `this.setState({count: this.state.count + 1})`
+`}`
+`...`
 看起来state.count被增加了三次，但结果是增加了一次。这并不奇怪：
 
 React快的原因之一就是，在执行this.setState()时，React没有忙着立即更新state，只是把新的state存到一个队列（batchUpdate）中。上面三次执行setState只是对传进去的对象进行了合并,然后再统一处理（批处理），触发重新渲染过程，因此只重新渲染一次，结果只增加了一次。这样做是非常明智的，因为在一个函数里调用多个setState是常见的，如果每一次调用setState都要引发重新渲染，显然不是最佳实践。React官方文档里也说了：
@@ -130,18 +130,18 @@ setState调用后，React会执行一个事务（Transaction），在这个事�
 开发人员对setState感到奇怪的原因可能就是按照上述写法并不能产生预期效果，但幸运的是我们改动一下就可以实现上述累加效果：
 这归功于setState可以接受函数作为参数：
 
-setState(updater, [callback])
+`setState(updater, [callback])`
 
-...
-state = {
-    score: 0
-}
-componentDidMount() {
-    this.setState( (prevState) => ({score : prevState.score + 1}) )
-    this.setState( (prevState) => ({score : prevState.score + 1}) )
-    this.setState( (prevState) => ({score : prevState.score + 1}) )
-  }
-}
+`...`
+`state = {`
+    `score: 0`
+`}`
+`componentDidMount() {`
+    `this.setState( (prevState) => ({score : prevState.score + 1}) )`
+    `this.setState( (prevState) => ({score : prevState.score + 1}) )`
+    `this.setState( (prevState) => ({score : prevState.score + 1}) )`
+  `}`
+`}`
 这个updater可以为函数，该函数接受该组件前一刻的 state 以及当前的 props 作为参数，计算和返回下一刻的 state。
 
 你会发现达到增加三次的目的了: 在Jsbin上试试看
